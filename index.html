@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roommate Rent Split Calculator + Hourly to Salary Converter | Free Tools</title>
+<meta name="description" content="Free calculators: split rent fairly by room size, convert hourly pay to yearly salary, and work out how much you need to earn to cover rent.">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1a1a1a}h1{font-size:1.7rem}section{border:1px solid #ddd;border-radius:10px;padding:1rem 1.2rem;margin:1.5rem 0}label{display:block;margin:.5rem 0 .2rem}input{padding:.4rem;width:10rem}button{margin-top:.8rem;padding:.5rem 1rem}.out{margin-top:.8rem;font-weight:600}</style></head><body>
+<h1>Free Rent and Pay Calculators</h1>
+<p>Three small tools. No signup, nothing is stored. Everything runs in your browser.</p>
+<section id="rent"><h2>Rent needed: how much must I earn?</h2>
+<p>A common rule of thumb is that rent should be about 30% of gross income. Enter monthly rent to see the income that rule implies.</p>
+<label>Monthly rent ($)</label><input id="r1" type="number" min="0" value="1000">
+<button onclick="o1.textContent=(()=>{let r=+r1.value;return 'Gross income needed: $'+(r/0.3*12).toLocaleString(undefined,{maximumFractionDigits:0})+'/year (about $'+(r/0.3).toLocaleString(undefined,{maximumFractionDigits:0})+'/month)'})()">Calculate</button><div class="out" id="o1"></div></section>
+<section id="hourly"><h2>Hourly to yearly salary</h2>
+<label>Hourly rate ($)</label><input id="h1" type="number" min="0" value="20">
+<label>Hours per week</label><input id="h2" type="number" min="0" value="40">
+<button onclick="o2.textContent='About $'+(h1.value*h2.value*52).toLocaleString(undefined,{maximumFractionDigits:0})+' per year before tax ($'+(h1.value*h2.value*52/12).toLocaleString(undefined,{maximumFractionDigits:0})+'/month)'">Calculate</button><div class="out" id="o2"></div></section>
+<section id="split"><h2>Split rent by room size</h2>
+<p>Enter total rent and each room's square feet (up to 4 roommates, leave unused blank). Shares are proportional to room size.</p>
+<label>Total monthly rent ($)</label><input id="s0" type="number" value="2000">
+<label>Room sq ft, roommate 1-4</label>
+<input id="s1" type="number" value="150"> <input id="s2" type="number" value="120"> <input id="s3" type="number" value="100"> <input id="s4" type="number">
+<button onclick="(()=>{let a=[s1,s2,s3,s4].map(e=>+e.value||0),t=a.reduce((x,y)=>x+y,0);o3.textContent=t?a.map((v,i)=>v?'Roommate '+(i+1)+': $'+(s0.value*v/t).toFixed(2):'').filter(Boolean).join(' | '):'Enter room sizes'})()">Calculate</button><div class="out" id="o3"></div></section>
+<p style="font-size:.85rem;color:#666">Estimates only, not financial advice.</p>
+</body></html>
